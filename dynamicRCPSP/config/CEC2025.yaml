@@ -1,0 +1,80 @@
+# defaults:
+#   - _self_
+
+hydra:
+  run:
+    dir: '' # 运行时生成的输出文件夹，此处为空，表示不生成文件夹
+
+gp:
+  mode: debug
+  representation: group # group, ordered_group, coevo
+  # 为了适应NonFactor的兼容性处理
+  constant_factor: 0
+  tree_mutation_only: True
+  simulator:
+    type: group
+    eligible_option: ndelay
+    group_choose_option: all # all, selected, trunc,knee, knee_bb_max
+    group_maximised: False # True, False
+  parameters_group:
+    half:
+      mutation_rate : 0.15
+      crossover_rate : 0.8
+      n_generations : 20
+      population_size : 1000
+      elitism : 10
+      tournament_size : 7
+      max_program_depth : 8
+      init_max_tree_depth : 6
+      init_min_tree_depth : 2
+      mut_min_tree_depth : 4
+      mut_max_tree_depth : 4
+      
+    full:
+      mutation_rate : 0.15
+      crossover_rate : 0.8
+      n_generations : 50
+      population_size : 1000
+      elitism : 10
+      tournament_size : 7
+      max_program_depth : 8
+      init_max_tree_depth : 6
+      init_min_tree_depth : 2
+      mut_min_tree_depth : 4
+      mut_max_tree_depth : 4
+
+    debug:
+      mutation_rate : 0.15
+      crossover_rate : 0.8
+      n_generations : 5
+      population_size : 10
+      elitism : 1
+      tournament_size : 3
+      max_program_depth : 8
+      init_max_tree_depth : 6
+      init_min_tree_depth : 2
+      mut_min_tree_depth : 4
+      mut_max_tree_depth : 4
+    
+
+
+
+problem:
+  # data_dir: ./discrete_optimization_data/sm/group_dataset/J100
+  # data_dir: ./discrete_optimization_data/mm/MMLIB/self_defined_ver2.0
+  # data_dir: ./discrete_optimization_data/mm/MMLIB/self_defined_ver2.0/mode2/
+  data_dir: ./discrete_optimization_data/mm/MMLIB/group_dataset/J30
+  os: ML
+  res: R12-1
+  distribution: Uniform
+
+
+
+general:
+  cpu_cores: 1
+  seed: 0
+  logdir: results/${gp.representation}-${gp.simulator.group_choose_option}-${gp.simulator.group_maximised}/${problem.res}/${problem.os}
+  index_of_run: 0
+
+
+

@@ -1,0 +1,80 @@
+# defaults:
+#   - _self_
+
+hydra:
+  run:
+    dir: '' # 运行时生成的输出文件夹，此处为空，表示不生成文件夹
+
+gp:
+  mode: debug
+  representation: ordered_group # group, ordered_group, coevo
+  # 为了适应NonFactor的兼容性处理
+  constant_factor: 0
+  tree_mutation_only: True
+  simulator:
+    type: group
+    eligible_option: ndelay
+    activity_ordering_method: knee
+    group_selection_method: tree_enumeration
+    group_remove_subsets: True
+  parameters_group:
+    half:
+      mutation_rate : 0.15
+      crossover_rate : 0.8
+      n_generations : 20
+      population_size : 1000
+      elitism : 10
+      tournament_size : 7
+      max_program_depth : 8
+      init_max_tree_depth : 6
+      init_min_tree_depth : 2
+      mut_min_tree_depth : 4
+      mut_max_tree_depth : 4
+      
+    full:
+      mutation_rate : 0.15
+      crossover_rate : 0.8
+      n_generations : 50
+      population_size : 1000
+      elitism : 10
+      tournament_size : 7
+      max_program_depth : 8
+      init_max_tree_depth : 6
+      init_min_tree_depth : 2
+      mut_min_tree_depth : 4
+      mut_max_tree_depth : 4
+
+    debug:
+      mutation_rate : 0.15
+      crossover_rate : 0.8
+      n_generations : 5
+      population_size : 10
+      elitism : 1
+      tournament_size : 3
+      max_program_depth : 8
+      init_max_tree_depth : 6
+      init_min_tree_depth : 2
+      mut_min_tree_depth : 4
+      mut_max_tree_depth : 4
+    
+
+
+
+problem:
+  data_dir: ./discrete_optimization_data/mm/MMLIB/self_defined_ver2.0/J200M3
+  os: HL
+  res: R12-1
+  distribution: Uniform
+  training_batch_provider: seed_rotation  # fixed, seed_rotation
+
+
+
+general:
+  checkpoint: True
+  cpu_cores: 5
+  seed: 2
+  logdir: results/${gp.representation}-${gp.simulator.activity_ordering_method}-${gp.simulator.group_selection_method}/${problem.res}/${problem.os}
+  index_of_run: 0
+
+
+

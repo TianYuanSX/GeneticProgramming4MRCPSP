@@ -1,0 +1,75 @@
+# defaults:
+#   - _self_
+
+hydra:
+  run:
+    dir: '' # 运行时生成的输出文件夹，此处为空，表示不生成文件夹
+
+gp:
+  mode: debug
+  representation: scalar
+  # 为了适应NonFactor的兼容性处理
+  constant_factor: 0
+  tree_mutation_only: True
+  simulator:
+    type: 'immediate_break'
+    eligible_option: ndelay
+  parameters_group:
+    half:
+      mutation_rate : 0.15
+      crossover_rate : 0.8
+      n_generations : 20
+      population_size : 1000
+      elitism : 10
+      tournament_size : 7
+      max_program_depth : 8
+      init_max_tree_depth : 6
+      init_min_tree_depth : 2
+      mut_min_tree_depth : 4
+      mut_max_tree_depth : 4
+      
+    full:
+      mutation_rate : 0.15
+      crossover_rate : 0.8
+      n_generations : 50
+      population_size : 1000
+      elitism : 10
+      tournament_size : 7
+      max_program_depth : 8
+      init_max_tree_depth : 6
+      init_min_tree_depth : 2
+      mut_min_tree_depth : 4
+      mut_max_tree_depth : 4
+
+    debug:
+      mutation_rate : 0.15
+      crossover_rate : 0.8
+      n_generations : 5
+      population_size : 10
+      elitism : 1
+      tournament_size : 3
+      max_program_depth : 8
+      init_max_tree_depth : 6
+      init_min_tree_depth : 2
+      mut_min_tree_depth : 4
+      mut_max_tree_depth : 4
+    
+
+
+
+problem:
+  data_dir: ./discrete_optimization_data/mm/MMLIB/self_defined_ver2.0/mode2
+  os: ML
+  res: R12-0.5
+  distribution: Uniform
+
+
+
+general:
+  cpu_cores: 10
+  seed: 0
+  logdir: results/${gp.representation}/${problem.res}/${problem.os}
+  index_of_run: 0
+
+
+
